@@ -1,0 +1,52 @@
+// Smooth scroll
+
+document.querySelectorAll("nav a").forEach(link => {
+
+  link.addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    const targetId = this.getAttribute("href").substring(1);
+
+    const target = document.getElementById(targetId);
+
+    target.scrollIntoView({ behavior: "smooth" });
+
+  });
+
+});
+
+// Highlight active section in navbar
+
+window.addEventListener("scroll", () => {
+
+  const sections = document.querySelectorAll("section");
+
+  const scrollY = window.pageYOffset;
+
+  sections.forEach(section => {
+
+    const id = section.getAttribute("id");
+
+    const navLink = document.querySelector(`nav a[href="#${id}"]`);
+
+    if (
+
+      scrollY >= section.offsetTop - 60 &&
+
+      scrollY < section.offsetTop + section.offsetHeight
+
+    ) {
+
+      navLink.classList.add("active");
+
+    } else {
+
+      navLink.classList.remove("active");
+
+    }
+
+  });
+
+});
+
